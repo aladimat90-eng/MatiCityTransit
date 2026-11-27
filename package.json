@@ -1,0 +1,16 @@
+{
+ "name": "mati-city-transit",
+ "version": "1.0.0",
+ "private": true,
+ "scripts": {
+  "start": "node --disable-warning=ExperimentalWarning --env-file=.env server.js"
+ },
+ "dependencies": {
+  "express": "^4.19.2",
+  "bcryptjs": "^2.4.3",
+  "jsonwebtoken": "^9.0.2"
+ },
+ "engines": {
+  "node": ">=22.13"
+ }
+}

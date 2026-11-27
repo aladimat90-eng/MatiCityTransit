@@ -1,0 +1,406 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2714%27 fill=%27%232f6f8f%27/%3E%3Cpath d=%27M12 34V17l12 12 12-12v17%27 fill=%27none%27 stroke=%27white%27 stroke-width=%274.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E"><title>Mati City Transit</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2f6f8f;--btn:#2f7f95;--ink:#24343b;--mut:#6b7c85;--bg:#fff;--card:#eef3f3;--line:#e3eaea;--green:#3b8f72;--orange:#c98a4b}
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#e6eeed;display:flex;justify-content:center}
+#app{width:100%;max-width:430px;min-height:100vh;background:var(--bg);position:relative;overflow:hidden}
+.s{display:none;min-height:100vh;padding-bottom:90px}.s.on{display:block}
+.hero{background:var(--blue);color:#fff;padding:32px 23px 24px;text-align:center;font-family:Montserrat,sans-serif}
+.hero .top{display:flex;gap:12px;align-items:center;text-align:left;font-weight:700;font-size:13px}.hero .top small{display:block;font-weight:500;font-size:11px}
+.logo{width:30px;height:32px;background:#fff;border-radius:3px;display:grid;place-items:center;font-size:18px;flex:none}
+.hero h2{margin-top:36px;font-size:17px}.hero p{font-size:12px;opacity:.9;margin-top:4px}
+.panel{background:var(--card);margin:20px 31px;padding:18px 17px;border-radius:6px}
+.panel h3{font-size:17px;font-weight:600}.panel .sub{font-size:11px;margin-bottom:14px}
+label{display:block;font-size:12px;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;height:30px;border:0;background:#d2d4d8;padding:0 8px;font:inherit;font-size:12px;border-radius:2px}
+.btn{width:100%;height:36px;margin-top:18px;border:0;border-radius:3px;background:#2f7f95;color:#fff;font:600 13px Inter;cursor:pointer}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center}.lnk{color:#2f7f95;font-size:12px;cursor:pointer;background:none;border:0;font-family:inherit}
+.c{text-align:center;font-size:12px;margin-top:12px}.err{color:#c0262d;font-size:12px;margin-top:8px;min-height:14px}
+.ft{position:absolute;bottom:14px;width:100%;text-align:center;font-size:11px;color:var(--mut)}
+#role{background:linear-gradient(165deg,#3f8f9f 0%,#2f6f8f 45%,#1f4a60 100%);color:#fff;font-family:Montserrat,sans-serif;position:relative;overflow:hidden}
+.rbg{position:absolute;inset:0;opacity:.4}.rbg svg{width:100%;height:100%}
+.rin{position:relative;z-index:1;padding:140px 28px 90px;text-align:center}
+.rlogo{width:84px;height:84px;margin:0 auto 24px;background:#fff;border-radius:24px;display:grid;place-items:center;font-size:44px;box-shadow:0 14px 40px #0006;animation:fl 3.5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+#role h1{font-size:25px;letter-spacing:.5px}.rsub{font-size:13px;letter-spacing:2.5px;opacity:.8;margin-top:6px}
+.rtag{font:400 14px/1.5 Inter,sans-serif;opacity:.88;margin:22px auto 0;max-width:290px}
+.rcards{margin-top:52px;display:grid;gap:14px}
+.rc2{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:18px;border:1px solid #ffffff40;background:#ffffff1f;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;cursor:pointer;font:inherit;transition:.2s}
+.rc2:hover,.rc2:active{background:#ffffff38;transform:translateY(-2px)}
+.rc2 .ri{width:46px;height:46px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:24px;flex:none}
+.rc2 b{display:block;font-size:16px}.rc2 small{font:400 12px Inter,sans-serif;opacity:.8}.rc2 em{margin-left:auto;font-style:normal;font-size:26px;opacity:.8}
+#role .ft{color:#ffffffb8}
+.hero{position:relative}.back{position:absolute;top:10px;left:14px;background:#ffffff26;border:0;color:#fff;border-radius:16px;padding:6px 13px;font:600 12px Inter,sans-serif;cursor:pointer}.back.h{left:auto;right:14px}.back:hover{background:#ffffff40}
+header.ph{display:flex;align-items:center;justify-content:space-between;padding:16px 24px 6px;gap:12px}
+header.ph h1{font-size:25px;font-weight:700;line-height:1.2}header.ph small{font-size:12px;color:var(--mut);letter-spacing:.4px}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;flex:none}
+.where{margin:8px 24px;height:56px;border-radius:12px;background:var(--btn);color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;padding:0 18px;gap:12px;cursor:pointer;border:0;width:calc(100% - 48px)}
+.map{height:224px;background:#e8efe6;position:relative;margin-top:8px}.map.sm{height:150px}.map .ph2{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--mut);text-align:center;padding:20px}
+.pill{position:absolute;left:16px;top:12px;background:#fff;border-radius:6px;padding:6px 9px;font-size:11px;font-weight:600;box-shadow:0 1px 4px #0002;z-index:2}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:6px}
+.rc{position:absolute;right:16px;bottom:12px;width:42px;height:42px;border-radius:8px;background:#fff;border:0;box-shadow:0 1px 4px #0003;font-size:18px;cursor:pointer;z-index:2}
+.sec{display:flex;justify-content:space-between;align-items:center;padding:22px 24px 10px}.sec h2{font-size:20px;font-weight:700}.sec span{font-size:12px;font-weight:600;color:var(--green)}.sec button{color:var(--btn);font-weight:700;font-size:13px;background:none;border:0;cursor:pointer}
+.card{margin:0 24px 12px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.stop{font-size:12px;font-weight:700;margin-bottom:6px}.dep{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.dep:first-of-type{border:0}
+.badge{min-width:36px;height:36px;border-radius:5px;color:#fff;font-weight:700;display:grid;place-items:center;padding:0 6px}.g{background:var(--green)}.o{background:var(--orange)}
+.dep .m{flex:1;font-size:15px}.dep small{display:block;color:var(--mut);font-size:12px}.dep b{font-size:20px;color:var(--green)}
+.places{display:flex;gap:10px;padding:0 24px}.pl{flex:1;background:var(--card);border-radius:10px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;border:0;text-align:left}.pl small{display:block;color:var(--mut);font-weight:400;font-size:11px;margin-top:3px}
+nav{position:fixed;bottom:0;width:100%;max-width:430px;height:72px;background:#fff;border-top:1px solid var(--line);display:none;z-index:9}nav.on{display:flex}
+nav button{flex:1;border:0;background:none;font:600 11px Inter;color:var(--mut);cursor:pointer}nav button i{display:block;font-style:normal;font-size:19px;margin:0 auto 2px;width:52px;border-radius:14px}nav button.a{color:var(--ink)}nav button.a i{background:#dcefef}
+.jin{margin:8px 24px;border:1px solid var(--line);border-radius:12px;padding:6px 14px}.jin input{background:none;height:38px;font-size:14px;padding:0}.jin input+input{border-top:1px solid var(--line)}
+.route{margin:0 24px 12px;border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer}.route:first-of-type{border:2px solid var(--btn)}.route .h{display:flex;justify-content:space-between;align-items:baseline}.route .h b{font-size:24px}.route .md{display:flex;gap:8px;align-items:center;margin:12px 0;font-size:13px}.route small{color:var(--mut);font-size:12px}
+.pri{display:block;margin:12px 24px;height:54px;border-radius:12px;border:0;background:var(--btn);color:#fff;font:700 16px Inter;cursor:pointer;width:calc(100% - 48px);text-decoration:none;text-align:center;line-height:54px}
+.step{display:flex;gap:12px;padding:12px 24px;border-bottom:1px solid var(--line);font-size:14px}.step i{font-style:normal;width:24px}.step small{display:block;color:var(--mut)}.step em{margin-left:auto;font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap}
+.tabs{display:flex;margin:0 24px;background:var(--card);border-radius:12px;padding:4px}.tabs button{flex:1;height:36px;border:0;border-radius:9px;background:none;font:600 13px Inter;cursor:pointer}.tabs .a{background:#fff;box-shadow:0 1px 3px #0002}
+.tk{margin:14px 24px;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:center}.tk .t{padding:20px;text-align:left;display:flex;justify-content:space-between;font-weight:700}.tk .act{color:var(--green);font-size:12px}
+.tk h2{padding:0 20px;text-align:left;font-size:30px}.tk canvas{margin:14px auto;display:block;border:6px solid #fff;outline:1px solid var(--line)}.tk .f{background:var(--card);padding:18px 22px;display:flex;justify-content:space-between;font-size:13px}
+table{width:calc(100% - 48px);margin:0 24px;font-size:13px;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px 4px;text-align:left}
+/* ===== visual polish ===== */
+body{background:linear-gradient(160deg,#dcebea,#f3f7f6)}#app{background:#f4f7f6;box-shadow:0 0 60px #2a5a6a22}
+.s{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.hero{background:linear-gradient(160deg,#3f8f9f,#2f6f8f 55%,#27566f);border-radius:0 0 32px 32px;padding-bottom:64px;box-shadow:0 10px 30px #2f6f8f33;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;background:#ffffff14;pointer-events:none}
+.hero .top,.hero h2,.hero p{position:relative;z-index:1}.back{z-index:2}.hero h2{font-size:22px}.hero p{max-width:300px;margin:6px auto 0}.logo{border-radius:9px}
+.panel{background:#fff;margin:-40px 20px 20px;padding:22px 20px;border-radius:22px;box-shadow:0 12px 34px #1f4a601f;position:relative}
+.panel h3{font-size:20px}.panel .sub{color:var(--mut)}.row>div{flex:1}
+label{color:#3a4b53}
+input,select{height:42px;background:#eef3f3;border:1.5px solid transparent;border-radius:11px;padding:0 12px;font-size:14px;transition:.15s}
+input:focus{outline:0;border-color:#2f7f95;background:#fff;box-shadow:0 0 0 4px #2f7f9522}
+input[type=checkbox]{height:auto;width:auto;accent-color:#2f7f95}
+.btn{height:46px;border-radius:13px;background:linear-gradient(135deg,#3f8f9f,#2c6f88);box-shadow:0 8px 20px #2c6f884d;font-size:14px;letter-spacing:.4px;transition:.15s}.btn:active{transform:scale(.98)}
+.lnk{font-weight:600}.err{font-weight:500}
+.s:not(#role) .ft{position:static;margin-top:6px;padding-bottom:20px}
+header.ph h1{font-size:26px;letter-spacing:-.3px}.ib{border:0;box-shadow:0 4px 14px #0001}
+.where{background:linear-gradient(135deg,#3a93a6,#2f7f95 60%,#27677b);box-shadow:0 10px 24px #2f7f954d;border-radius:16px;height:58px;transition:.15s}.where:active{transform:scale(.98)}
+.map{margin:12px 24px;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px #14233222;background:linear-gradient(135deg,#e6efe3,#dbe7f3)}.map.sm{margin:10px 24px}
+.sec h2{font-size:19px}.card{border:0;border-radius:18px;box-shadow:0 6px 20px #14233210}
+.badge{border-radius:9px;box-shadow:0 3px 8px #0002}.dep b{letter-spacing:-.3px}
+.pl{background:#fff;box-shadow:0 4px 14px #1423320f;border-radius:14px;transition:.15s}.pl:active{transform:scale(.97)}
+nav{background:#fffffff0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:0;box-shadow:0 -6px 24px #14233214;border-radius:22px 22px 0 0;height:74px}
+nav button.a{color:#2f7f95}nav button i{transition:.2s}
+.jin{background:#fff;border:0;box-shadow:0 8px 24px #14233214;border-radius:18px;padding:8px 16px}
+.route{background:#fff;border:0;box-shadow:0 6px 20px #14233210;border-radius:18px;transition:.15s}.route:hover{transform:translateY(-2px)}
+.route:first-of-type{border:0;box-shadow:0 0 0 2px #2f7f95,0 8px 24px #2f7f9524}.route .h b{font-size:26px}
+.pri{background:linear-gradient(135deg,#3a93a6,#2f7f95);box-shadow:0 10px 24px #2f7f954d;border-radius:16px;transition:.15s}.pri:active{transform:scale(.98)}
+.step{background:#fff;margin:0 24px 8px;border:0;border-radius:14px;box-shadow:0 3px 12px #1423320d;padding:13px 14px}.step i{font-size:18px}
+.tabs{background:#e4eeee;border-radius:14px}.tabs .a{color:#27566f;box-shadow:0 3px 10px #2f6f8f2a}
+.tk{border:0;border-radius:24px;background:#fff;box-shadow:0 16px 40px #2f6f8f26}
+.tk .t{background:linear-gradient(135deg,#3f8f9f,#27566f);color:#fff}.tk .act{color:#a8f0d4}.tk h2{padding-top:18px}
+.tk canvas{border-radius:14px;outline:0;box-shadow:0 6px 20px #14233222}.tk .f{background:#f0f5f5;border-top:2px dashed #cfe0e0}
+table{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px #1423320d;border-collapse:separate;border-spacing:0}
+th{background:#eef3f3;font-size:12px;color:var(--mut)}td,th{padding:10px 12px}
+#stats{font-size:15px;line-height:1.7;padding:18px}#acc{font-size:17px;line-height:1.6;padding:20px}
+/* ===== desktop / laptop layout (phone layout above is unchanged) ===== */
+@media(min-width:900px){
+ body{padding:24px}
+ #app{max-width:1180px;min-height:calc(100vh - 48px);border-radius:28px;box-shadow:0 20px 60px #2a5a6a33}
+ #app:has(#nav0.on){padding-left:96px}
+ .s{min-height:calc(100vh - 48px);padding-bottom:40px}
+ nav{position:absolute;left:0;top:0;bottom:0;width:96px;max-width:none;height:auto;flex-direction:column;justify-content:center;gap:16px;border-radius:0;background:#fff;box-shadow:1px 0 0 #e4e7f0}
+ nav button{flex:0 0 auto;padding:10px 0}
+ /* sign-in / sign-up */
+ .hero{padding:40px 48px 76px}.hero h2{font-size:28px;margin-top:30px}.hero p{font-size:14px;max-width:460px}.hero .top{font-size:15px}
+ .panel{width:calc(100% - 40px);max-width:520px;margin:-44px auto 24px;padding:28px 28px}
+ .rin{max-width:520px;margin:0 auto;padding-top:120px}
+ /* dashboard */
+ #home.on{display:grid;grid-template-columns:1.3fr 1fr;column-gap:24px;align-content:start}
+ #home>header.ph,#home>.where{grid-column:1/-1}
+ #home>.map{grid-column:1;grid-row:3/span 4;height:auto;min-height:500px}
+ #home>.sec,#home>#near,#home>.places{grid-column:2}
+ #home>.sec{padding-top:12px}
+ /* plan a journey */
+ #plan.on{display:grid;grid-template-columns:minmax(360px,1fr) 1.15fr;column-gap:24px;align-content:start}
+ #plan>header.ph{grid-column:1/-1}
+ #plan>.jin{grid-column:1;grid-row:2}#plan>.row{grid-column:1;grid-row:3}#plan>.pri{grid-column:1;grid-row:4}
+ #plan>.map{grid-column:1;grid-row:5;height:340px}
+ #plan>.sec{grid-column:2;grid-row:2;padding-top:0}#plan>#routes{grid-column:2;grid-row:3/span 3}
+ /* trip guidance */
+ #trip.on{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-content:start}
+ #trip>header.ph{grid-column:1/-1}
+ #trip>.map{grid-column:1;grid-row:2/span 3;height:auto;min-height:500px}
+ #trip>.sec,#trip>#steps,#trip>.pri{grid-column:2}
+ /* single-column pages */
+ #tickets.on,#account.on,#admin.on{max-width:640px;margin:0 auto;width:100%}
+ #admin.on{max-width:860px}
+}
+@media(min-width:1600px){#app{max-width:1380px}}
+/* ===== calm palette, new logo, any-screen sizing ===== */
+body{line-height:1.45}
+.logo{background:none;width:34px;height:34px;border-radius:10px}.lg{width:100%;height:100%;display:block}
+.hero .top{align-items:center}.rlogo{background:none;display:block;animation-duration:7s}
+@keyframes fl{50%{transform:translateY(-5px)}}.s{animation-duration:.5s}
+.btn,.pri,.where{box-shadow:0 6px 16px #2f6f8f33}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:900px) and (max-width:1100px){body{padding:12px}#app{min-height:calc(100vh - 24px)}.s{min-height:calc(100vh - 24px)}}
+@media(min-width:900px) and (max-height:760px){#home>.map,#trip>.map{min-height:380px}.rin{padding-top:70px}.hero{padding-bottom:60px}}
+@media(min-width:1920px){#app{max-width:1700px}}
+@media(min-width:2560px){#app{max-width:2200px}}
+/* ===== line icons ===== */
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.back{display:flex;align-items:center;gap:4px}.back .ic{width:14px;height:14px}
+.ib .ic{width:20px;height:20px}.rc .ic{width:20px;height:20px}.where .ic{width:20px;height:20px}
+nav button i .ic{display:inline-block;width:22px;height:22px;vertical-align:middle}
+.badge .ic{width:20px;height:20px}.ri .ic{width:24px;height:24px;color:#2f6f8f}
+.step .ic{width:20px;height:20px;color:#2f7f95}.pl .ic{color:#2f7f95;margin-right:2px}.stop .ic{width:14px;height:14px;color:#2f7f95}
+.pri .ic{width:18px;height:18px}.jin+.row .ic,.lnk .ic{width:16px;height:16px}
+/* ===== full-screen on PC / laptop ===== */
+@media(min-width:900px){
+ body{padding:0;display:block;background:#f4f7f6}
+ #app{width:100%;max-width:none;min-height:100vh;min-height:100dvh;border-radius:0;box-shadow:none}
+ .s{min-height:100vh;min-height:100dvh}
+ nav{position:fixed;top:0;bottom:0;left:0}
+ #app:has(#nav0.on) .s{padding-left:clamp(0px,2.5vw,56px);padding-right:clamp(0px,2.5vw,56px)}
+ .hero{padding-left:clamp(48px,6vw,120px);padding-right:clamp(48px,6vw,120px)}
+ #home>.map{min-height:max(380px,calc(100vh - 270px))}
+ #trip>.map{min-height:max(380px,calc(100vh - 170px))}
+ #plan>.map{height:max(300px,calc(100vh - 560px))}
+ #tickets.on,#account.on{max-width:760px}
+ #admin.on{max-width:1000px}
+}
+/* ===== admin dashboard ===== */
+#admin.on{display:grid;grid-template-columns:1fr;align-content:start;max-width:none;width:100%;margin:0;padding:0}
+.adm-side{background:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 2px 12px #1423320d}
+.adm-brand{display:flex;gap:10px;align-items:center;font-size:14px}.adm-brand small{display:block;color:var(--mut);font-size:11px}
+.adm-tabs{display:flex;gap:6px;overflow-x:auto;width:100%;order:3}
+.adm-tabs button{display:flex;align-items:center;gap:8px;padding:10px 14px;border:0;border-radius:12px;background:none;font:600 13px Inter,sans-serif;color:var(--mut);cursor:pointer;white-space:nowrap}
+.adm-tabs button.a{background:#dcefef;color:#27566f}.adm-out{color:var(--mut);display:flex;align-items:center;gap:6px}
+.adm-main{padding:18px 20px 40px;min-width:0}.adm-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.adm-top h1{font-size:24px}.adm-top span{color:var(--mut);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border-radius:16px;padding:16px;box-shadow:0 6px 20px #14233210}.kpi small{color:var(--mut);font-size:12px;display:block}.kpi b{font-size:26px;display:block;margin-top:4px;letter-spacing:-.5px}.kpi em{font-style:normal;font-size:11px;color:var(--green)}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+.box{background:#fff;border-radius:18px;padding:18px;box-shadow:0 6px 20px #14233210;margin-bottom:14px;overflow-x:auto}.box h3{font-size:15px;margin-bottom:12px}
+.chart{width:100%;height:auto}.chart rect{fill:#3f8f9f}.chart text{font:11px Inter,sans-serif;fill:var(--mut)}.chart .v{fill:var(--ink);font-weight:600}
+.bar{height:8px;border-radius:6px;background:#e4eeee;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:#3b8f72}
+.chip{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}.chip.ok{background:#dff3ea;color:#2a7a5d}.chip.no{background:#f3e3e3;color:#a33a3a}.chip.mu{background:#e8eef0;color:#5d6b78}
+.adm-main table{width:100%;margin:0;box-shadow:none;font-size:13px;white-space:nowrap}.adm-main input{margin-bottom:12px}
+.mini{border:0;background:#eef3f3;border-radius:8px;padding:5px 10px;font:600 12px Inter,sans-serif;cursor:pointer;margin-right:4px}.mini.d{color:#a33a3a}
+@media(min-width:900px){#admin.on{grid-template-columns:250px 1fr;min-height:100vh}.adm-side{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:24px 16px;gap:20px;position:sticky;top:0;height:100vh}.adm-tabs{flex-direction:column;order:0}.adm-out{margin-top:auto}.adm-main{padding:28px 36px}.grid2{grid-template-columns:1.4fr 1fr}}
+/* ===== driver portal ===== */
+#driver.on{display:block;padding:0}#driver .adm-side{flex-direction:row;position:static;height:auto;padding:14px 24px;align-items:center;justify-content:space-between}#driver .adm-out{margin-top:0}#driver .adm-main{max-width:1000px;margin:0 auto}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 16px}.fg input[type=file]{height:auto;padding:9px}.fg select{width:100%}
+/* ===== driver dashboard + ride booking ===== */
+#dtabs{flex-direction:row!important;margin-bottom:14px}
+.sw{position:relative;width:54px;height:30px;flex:none;margin:0}.sw input{opacity:0;width:0;height:0;position:absolute}.sw i{position:absolute;inset:0;background:#cfdada;border-radius:30px;transition:.2s;cursor:pointer}.sw i:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 2px 6px #0003}.sw input:checked+i{background:#3b8f72}.sw input:checked+i:before{transform:translateX(24px)}.sw input:disabled+i{opacity:.5;cursor:not-allowed}
+.pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3b8f72;margin-right:8px;animation:pl 1.4s infinite}@keyframes pl{50%{opacity:.25;transform:scale(1.5)}}
+.stars{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#rpane .box{margin-left:0;margin-right:0}
+@media(min-width:900px){#ride.on{max-width:640px;margin:0 auto;width:100%}}
+</style></head><body><div id="app"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58b4a6"/><stop offset="1" stop-color="#2f6f8f"/></linearGradient></defs><symbol id="lg" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#lgg)"/><path d="M12 34V17l12 12 12-12v17" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="17" r="3.6" fill="#fff"/><circle cx="36" cy="17" r="3.6" fill="#fff"/><circle cx="24" cy="29" r="3.6" fill="#bff0dc" stroke="#2f6f8f" stroke-width="2"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-nav" viewBox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8Z"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><path d="M4 18V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v11M4 18h16M7 18v2M17 18v2M4 12h16M8 4v8M16 4v8"/><circle cx="7.5" cy="15" r=".8" fill="currentColor"/><circle cx="16.5" cy="15" r=".8" fill="currentColor"/></symbol><symbol id="i-train" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21l2-4M16 21l-2-4"/><circle cx="8.5" cy="14" r=".8" fill="currentColor"/><circle cx="15.5" cy="14" r=".8" fill="currentColor"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.7"/><path d="m10 21 1.7-6.5L9 12l2-4.5 3 1.5 2 3 3 .5M12 15l3 2v4"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 5 5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9Z"/></symbol></svg>
+
+<section class="s on" id="role"><div class="rbg"><svg viewBox="0 0 430 932" preserveAspectRatio="xMidYMid slice" fill="none"><path stroke="#fff" stroke-opacity=".28" stroke-width="10" d="M-20 200L450 120M-20 480L450 380M-20 760L450 650M90-20L40 950M260-20L210 950M400-20L360 950"/><polyline points="-10,820 110,735 262,560 378,425 450,330" stroke="#8fe0c0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff" stroke="#8fe0c0" stroke-width="4"><circle cx="110" cy="735" r="8"/><circle cx="262" cy="560" r="8"/><circle cx="378" cy="425" r="8"/></g></svg></div>
+<div class="rin"><div class="rlogo"><svg class="lg"><use href="#lg"/></svg></div><h1>MATI CITY TRANSIT</h1><p class="rsub">PUBLIC TRANSPORTATION SYSTEM</p><p class="rtag">Plan trips, track your ride and carry your tickets, all around Mati City.</p>
+<div class="rcards"><button class="rc2" onclick="enter('client')"><span class="ri"><svg class="ic"><use href="#i-user"/></svg></span><span><b>Client</b><small>Plan journeys and buy tickets</small></span><em>›</em></button><button class="rc2" onclick="enter('driver')"><span class="ri"><svg class="ic"><use href="#i-bus"/></svg></span><span><b>Driver / Operator</b><small>Register your vehicle</small></span><em>›</em></button></div></div>
+<div class="ft">© 2026 Mati City Public Transportation System</div></section>
+
+<section class="s" id="login"><div class="hero"><button class="back" onclick="go('role')"><svg class="ic"><use href="#i-left"/></svg> Back</button><button class="back h" onclick="go('role')"><svg class="ic"><use href="#i-home"/></svg> Home</button><div class="top"><div class="logo"><svg class="lg"><use href="#lg"/></svg></div><div>MATI CITY TRANSIT<small>PUBLIC TRANSPORTATION SYSTEM</small></div></div><h2>Welcome Aboard!</h2><p>Your journey around Mati City starts here.</p></div>
+<div class="panel"><h3>Sign In</h3><div class="sub">Enter your account details to continue.</div><label>Email Address</label><input id="le" placeholder="Enter your email"><label>Password</label><input id="lp" type="password" placeholder="Enter your password">
+<div class="row" style="margin-top:12px;font-size:12px"><span><input type="checkbox" id="lr" style="width:auto;height:auto"> Remember me</span><button class="lnk" onclick="alert('Password reset: connect your email backend here.')">Forgot Password?</button></div>
+<div class="err" id="le_err"></div><button class="btn" onclick="login(ROLE)">LOGIN TO ACCOUNT</button><div class="c">Don’t have an account? <button class="lnk" onclick="go('register')">Register here</button></div></div><div class="ft">© 2026 Mati City Public Transportation System</div></section>
+
+<section class="s" id="register"><div class="hero"><button class="back" onclick="go('login')"><svg class="ic"><use href="#i-left"/></svg> Back</button><button class="back h" onclick="go('role')"><svg class="ic"><use href="#i-home"/></svg> Home</button><div class="top"><div class="logo"><svg class="lg"><use href="#lg"/></svg></div><div>MATI CITY TRANSIT<small>PUBLIC TRANSPORTATION SYSTEM</small></div></div><h2>Create Your Account</h2><p>Join us and make your journey around Mati City easier!</p></div>
+<div class="panel"><h3>Personal Information</h3><div class="sub">Please provide your basic information.</div>
+<div class="row"><div><label>First Name</label><input id="rf" placeholder="First name"></div><div><label>Last Name</label><input id="rl" placeholder="Last name"></div></div>
+<label>Middle Name (Optional)</label><input id="rm" placeholder="Middle name"><label>Email Address</label><input id="re" placeholder="example@gmail.com"><label>Mobile Number</label><input id="rp" placeholder="09XX XXX XXXX">
+<label>Password</label><input id="rw" type="password" placeholder="Create a password"><label>Confirm Password</label><input id="rc" type="password" placeholder="Confirm your password">
+<label style="font-weight:400"><input type="checkbox" id="rt" style="width:auto;height:auto"> I agree to the Terms and Conditions and Privacy Policy.</label><div class="err" id="r_err"></div>
+<button class="btn" onclick="reg(ROLE)">CREATE ACCOUNT</button><div class="c">Already have an account? <button class="lnk" onclick="go('login')">Login here</button></div></div></section>
+
+<section class="s" id="skey"><div class="hero"><div class="top"><div class="logo"><svg class="lg"><use href="#lg"/></svg></div><div>MATI CITY TRANSIT<small>STAFF ACCESS</small></div></div><h2>Staff Access</h2><p>Enter the staff access key to continue.</p></div><div class="panel"><label>Access key</label><input id="sk" type="password" placeholder="Staff access key" onkeydown="if(event.key==='Enter')skeyGo()"><div class="err" id="sk_err"></div><button class="btn" onclick="skeyGo()">CONTINUE</button></div></section>
+<section class="s" id="alogin"><div class="hero"><button class="back" onclick="go('role')"><svg class="ic"><use href="#i-left"/></svg> Back</button><button class="back h" onclick="go('role')"><svg class="ic"><use href="#i-home"/></svg> Home</button><div class="top"><div class="logo"><svg class="lg"><use href="#lg"/></svg></div><div>MATI CITY TRANSIT<small>ADMINISTRATION PORTAL</small></div></div><h2>Administrator Login</h2><p>Authorized personnel only. Please sign in to manage the transportation system</p></div>
+<div class="panel"><h3>Welcome, Administrator!</h3><label>Admin Email / Username</label><input id="ae" placeholder="Enter admin email or username"><label>Password</label><input id="ap" type="password" placeholder="Enter your password"><div class="err" id="ae_err"></div>
+<button class="btn" onclick="login('admin')">ADMIN LOGIN</button><div class="c">Not registered as an administrator? <button class="lnk" onclick="go('aregister')">Register here</button></div></div></section>
+
+<section class="s" id="aregister"><div class="hero"><button class="back" onclick="go('alogin')"><svg class="ic"><use href="#i-left"/></svg> Back</button><button class="back h" onclick="go('role')"><svg class="ic"><use href="#i-home"/></svg> Home</button><div class="top"><div class="logo"><svg class="lg"><use href="#lg"/></svg></div><div>MATI CITY TRANSIT<small>ADMINISTRATION PORTAL</small></div></div><h2>Admin Registration</h2><p>Register an authorized system administrator.</p></div>
+<div class="panel"><h3>Administrator Information</h3><label>Complete Name</label><input id="an" placeholder="Enter complete name"><label>Admin ID</label><input id="ai" placeholder="Enter assigned administrator ID"><label>Email Address</label><input id="aem" placeholder="Enter official email address"><label>Contact Number</label><input id="ac" placeholder="09XX XXX XXXX">
+<label>Password</label><input id="aw" type="password" placeholder="Create a password"><label>Confirm Password</label><input id="aw2" type="password" placeholder="Confirm your password"><label>Administrator invitation code</label><input id="aic" placeholder="Enter invitation code">
+<label style="font-weight:400"><input type="checkbox" id="at" style="width:auto;height:auto"> I confirm that I am authorized to register as a system administrator.</label><div class="err" id="a_err"></div><button class="btn" onclick="reg('admin')">SUBMIT REGISTRATION</button><div class="c">Already have an administrator account? <button class="lnk" onclick="go('alogin')">Login here</button></div></div></section>
+
+<section class="s" id="home"><header class="ph"><div><h1 id="greet">Good morning</h1><small id="dt"></small></div><button class="ib" onclick="alert('No new notifications')"><svg class="ic"><use href="#i-bell"/></svg></button></header>
+<button class="where" onclick="go('plan');$('to').focus()"><svg class="ic"><use href="#i-search"/></svg> Where to? <svg class="ic"><use href="#i-up"/></svg></button>
+<div class="map" id="map1"><div class="pill"><span class="dot"></span>Live transit</div><button class="rc" onclick="locate()"><svg class="ic"><use href="#i-locate"/></svg></button></div>
+<div class="sec"><h2>Near you</h2><span><i class="dot"></i>Live times</span></div><div id="near"></div>
+<div class="sec"><h2>Your places</h2><button onclick="editPlaces()">Edit</button></div><div class="places" id="places"></div></section>
+
+<section class="s" id="ride"><header class="ph"><h1>Book a ride</h1></header><div id="rpane" style="padding:0 24px"></div></section>
+<section class="s" id="plan"><header class="ph"><h1>Plan a journey</h1></header>
+<div class="jin"><input id="from" placeholder="Current location"><input id="to" placeholder="Where to?"></div>
+<div class="row" style="padding:0 24px;font-size:13px"><span><svg class="ic"><use href="#i-clock"/></svg> Leave now</span><button class="lnk" onclick="swap()"><svg class="ic"><use href="#i-swap"/></svg> Swap</button></div>
+<div class="map sm" id="map2"></div><div class="sec"><h2>Route options</h2></div><div id="routes"><div class="c" style="color:var(--mut)">Enter a destination and press search.</div></div>
+<button class="pri" onclick="search()">Search routes <svg class="ic"><use href="#i-right"/></svg></button></section>
+
+<section class="s" id="trip"><header class="ph"><h1 id="tt">Trip guidance</h1></header><div class="map sm" id="map3"></div><div class="sec"><h2 id="tsum"></h2></div><div id="steps"></div><a class="pri" id="nav" target="_blank"><svg class="ic"><use href="#i-nav"/></svg> Start</a></section>
+
+<section class="s" id="tickets"><header class="ph"><h1>Tickets</h1></header><div class="tabs" id="tabs"></div><div class="tk"><div class="t"><span id="tn"></span><span class="act"><i class="dot" style="background:#a8f0d4"></i>Active</span></div><h2 id="tf"></h2><canvas id="qr" width="164" height="164"></canvas><div class="f"><span id="tid"></span><span id="tv"></span></div></div>
+<button class="pri" onclick="buy()"><svg class="ic"><use href="#i-plus"/></svg> Buy ticket</button><div class="sec"><h2>Purchases</h2></div><table id="hist"></table></section>
+
+<section class="s" id="account"><header class="ph"><h1>Account</h1></header><div class="card" id="acc"></div><button class="pri" onclick="logout()">Log out</button></section>
+
+<section class="s" id="driver"><aside class="adm-side"><div class="adm-brand"><div class="logo"><svg class="lg"><use href="#lg"/></svg></div><div><b>Mati City Transit</b><small>Driver &amp; Operator Portal</small></div></div><button class="lnk adm-out" onclick="logout()"><svg class="ic"><use href="#i-out"/></svg> Log out</button></aside><main class="adm-main"><div class="adm-tabs" id="dtabs"></div><div id="dpane"></div></main></section>
+<section class="s" id="admin"><aside class="adm-side"><div class="adm-brand"><div class="logo"><svg class="lg"><use href="#lg"/></svg></div><div><b>Mati City Transit</b><small>Admin Dashboard</small></div></div><div class="adm-tabs" id="atabs"></div><button class="lnk adm-out" onclick="logout()"><svg class="ic"><use href="#i-out"/></svg> Log out</button></aside>
+<main class="adm-main"><div class="adm-top"><h1 id="atitle">Overview</h1><span id="ame"></span></div><div id="apane"></div></main></section>
+
+<nav id="nav0"><button data-g="home"><i><svg class="ic"><use href="#i-pin"/></svg></i>Nearby</button><button data-g="plan"><i><svg class="ic"><use href="#i-route"/></svg></i>Plan</button><button data-g="ride"><i><svg class="ic"><use href="#i-bus"/></svg></i>Ride</button><button data-g="tickets"><i><svg class="ic"><use href="#i-ticket"/></svg></i>Tickets</button><button data-g="account"><i><svg class="ic"><use href="#i-user"/></svg></i>Account</button></nav>
+</div>
+<script>
+/* ===== CONFIG: paste your Google Maps API key (Maps JavaScript + Places + Directions enabled) ===== */
+const CFG={KEY:"",CENTER:{lat:6.9553,lng:126.2167}};/* key is loaded from the server (.env) */
+const $=id=>document.getElementById(id);
+const db={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let me=null,tok=db.get('tok',null),PL=[],maps={},pos=CFG.CENTER,G=null,sel=null,route=null,fare=0;
+const FARES=[{n:'Single Ride',p:12},{n:'Day Pass',p:50},{n:'Weekly',p:250}];
+function go(id){if(id==='role')enter('client',1);document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id===id));$('nav0').classList.toggle('on',['home','plan','trip','tickets','account','ride'].includes(id));
+ document.querySelectorAll('#nav0 button').forEach(b=>b.classList.toggle('a',b.dataset.g===(id==='trip'?'plan':id)));scrollTo(0,0);
+ if(id==='home'){head();initMap('map1');near()}if(id==='plan')initMap('map2');if(id==='driver')dash();if(id==='ride')rideInit();if(id!=='ride')clearInterval(RT);if(id!=='driver')clearInterval(DT);if(id==='tickets')tix();if(id==='account')acct();if(id==='admin')adm()}
+document.querySelectorAll('#nav0 button').forEach(b=>b.onclick=()=>go(b.dataset.g));
+/* ---- API + auth (talks to server.js) ---- */
+let RT,DT,RJ,DJ,BK,DTAB='home',DS={},ROLE='client',VL=[],AV=[],SK='';try{SK=sessionStorage.getItem('sk')||''}catch(e){}
+const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api=async(p,o={})=>{const r=await fetch('/api/'+p,{method:o.method||'GET',headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{}),...(SK?{'X-Staff-Key':SK}:{})},body:o.body?JSON.stringify(o.body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Request failed');return j};
+async function reg(role){const a=role==='admin',v=i=>$(i).value.trim(),E=$(a?'a_err':'r_err');E.textContent='';
+ const b=a?{role,name:v('an'),adminId:v('ai'),email:v('aem'),phone:v('ac'),password:v('aw'),inviteCode:v('aic')}:{role,first:v('rf'),middle:v('rm'),last:v('rl'),email:v('re'),phone:v('rp'),password:v('rw')};
+ if(v(a?'aw':'rw')!==v(a?'aw2':'rc'))return E.textContent='Passwords do not match.';
+ if(!$(a?'at':'rt').checked)return E.textContent='Please accept the agreement to continue.';
+ try{await api('register',{method:'POST',body:b});alert('Registration successful! Please log in.');go(a?'alogin':'login')}catch(e){E.textContent=e.message}}
+async function login(role){const a=role==='admin',E=$(a?'ae_err':'le_err');E.textContent='';
+ try{const r=await api('login',{method:'POST',body:{role,id:$(a?'ae':'le').value.trim(),password:$(a?'ap':'lp').value}});tok=r.token;me=r.user;db.set('tok',tok);go(a?'admin':role==='driver'?'driver':'home')}catch(e){E.textContent=e.message;if(/staff access key/i.test(e.message)){SK='';go('skey')}}}
+function logout(){tok=me=null;db.set('tok',null);go('role')}
+function head(){places();const h=new Date().getHours();$('greet').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', '+(me?.first||'User');$('dt').textContent=('MATI CITY / '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})).toUpperCase()}
+/* ---- Google Maps ---- */
+function loadMaps(){if(!CFG.KEY||G)return;G=1;const s=document.createElement('script');s.src='https://maps.googleapis.com/maps/api/js?key='+CFG.KEY+'&libraries=places&callback=mapsReady';s.async=true;s.onerror=()=>G=null;document.head.appendChild(s)}
+window.mapsReady=()=>{G=google.maps;const cur=document.querySelector('.s.on');if(cur.id==='home'){initMap('map1');near()}if(cur.id==='plan')initMap('map2');
+ ['from','to'].forEach(i=>{const ac=new G.places.Autocomplete($(i),{componentRestrictions:{country:'ph'}});ac.setFields(['geometry','name','formatted_address'])});locate(true);attachBk()};
+function initMap(id){const el=$(id);if(!CFG.KEY){if(!el.querySelector('.ph2'))el.insertAdjacentHTML('beforeend','<div class="ph2">Add your Google Maps API key in CFG.KEY<br>to show the live map here.</div>');return}
+ loadMaps();if(!G||G===1||maps[id])return;maps[id]=new G.Map(el,{center:pos,zoom:14,disableDefaultUI:true,clickableIcons:false});new G.Marker({map:maps[id],position:pos,icon:{path:G.SymbolPath.CIRCLE,scale:7,fillColor:'#2f7f95',fillOpacity:1,strokeColor:'#fff',strokeWeight:3}})}
+function locate(q){navigator.geolocation?.getCurrentPosition(p=>{pos={lat:p.coords.latitude,lng:p.coords.longitude};Object.values(maps).forEach(m=>m.panTo(pos));near()},()=>{if(!q)alert('Location permission denied; using Mati City center.')})}
+function near(){const el=$('near');if(!G||G===1||!maps.map1){el.innerHTML=card('Sample stop · 4 min walk',[['N','g','Judah','Inbound','4'],['22','o','Fillmore','Southbound','6']]);return}
+ new G.places.PlacesService(maps.map1).nearbySearch({location:pos,rankBy:G.places.RankBy.DISTANCE,type:'transit_station'},(r,st)=>{if(st!=='OK'||!r.length){el.innerHTML='<div class="card">No transit stops found nearby.</div>';return}
+  el.innerHTML=r.slice(0,2).map(p=>{const d=G.geometry?G.geometry.spherical.computeDistanceBetween(pos,p.geometry.location):0;return card(p.name+' · '+Math.max(1,Math.round(d/80))+' min walk',[[ic('bus'),'g',p.vicinity||'Stop','Tap Plan for live departures','›']])}).join('')})}
+const card=(t,d)=>`<div class="card"><div class="stop">${ic('pin')} ${t}</div>${d.map(x=>`<div class="dep"><div class="badge ${x[1]}">${x[0]}</div><div class="m">${x[2]}<small>${x[3]}</small></div><div><b>${x[4]}${x[4]>0?' min':''}</b></div></div>`).join('')}</div>`;
+async function places(){let p=[{name:'Work',addr:''},{name:'Home',addr:''}];try{p=await api('places')}catch(e){}PL=p;$('places').innerHTML=p.map((x,i)=>`<button class="pl" onclick="goTo(${i})">${ic(i?'home':'briefcase')} ${esc(x.name)}<small>${esc(x.addr)||'Tap Edit to set'}</small></button>`).join('')}
+async function editPlaces(){for(const x of PL)x.addr=prompt('Address for '+x.name,x.addr)??x.addr;try{await api('places',{method:'PUT',body:PL})}catch(e){alert(e.message)}places()}
+function goTo(i){if(!PL[i]?.addr)return editPlaces();go('plan');$('to').value=PL[i].addr;search()}
+function swap(){[$('from').value,$('to').value]=[$('to').value,$('from').value]}
+/* ---- journey planner (Directions API, TRANSIT mode) ---- */
+let rend=null;
+function search(){const to=$('to').value.trim(),R=$('routes');if(!to)return R.innerHTML='<div class="c">Enter a destination.</div>';
+ if(!G||G===1){R.innerHTML='<div class="c" style="color:var(--mut)">Add your Google Maps API key to get live routes.</div>';return}
+ R.innerHTML='<div class="c">Searching…</div>';
+ new G.DirectionsService().route({origin:$('from').value.trim()||pos,destination:to,travelMode:'TRANSIT',provideRouteAlternatives:true,transitOptions:{departureTime:new Date()}},(res,st)=>{
+  if(st!=='OK'){R.innerHTML='<div class="c">No transit route found ('+st+').</div>';return}
+  window._res=res;R.innerHTML=res.routes.slice(0,3).map((r,i)=>{const l=r.legs[0];
+   const md=l.steps.map(s=>s.travel_mode==='TRANSIT'?`<span class="badge g" style="height:26px;min-width:30px;background:${s.transit.line.color||'#3b8f72'}">${s.transit.line.short_name||s.transit.line.name||ic('bus')}</span>`:ic('walk')).join(' › ');
+   return `<div class="route" onclick="pick(${i})"><div class="h"><b>${l.duration.text}</b><span>${l.arrival_time?'Arrive '+l.arrival_time.text:''}</span></div><div class="md">${md}</div><small>${l.distance.text}${r.fare?' · '+r.fare.text:''}</small></div>`}).join('');
+  if(maps.map2){rend=rend||new G.DirectionsRenderer({map:maps.map2,suppressMarkers:false});rend.setDirections(res)}})}
+function pick(i){const r=window._res.routes[i],l=r.legs[0];route=r;go('trip');initMap('map3');if(maps.map3){new G.DirectionsRenderer({map:maps.map3}).setDirections({...window._res,routes:[r]})}
+ $('tt').textContent='Trip guidance';$('tsum').textContent=l.duration.text+' · '+l.distance.text;
+ $('steps').innerHTML=l.steps.map(s=>{const t=s.travel_mode==='TRANSIT'?s.transit:null;return `<div class="step"><i>${ic(t?'train':'walk')}</i><div>${s.instructions}<small>${t?`${t.line.short_name||t.line.name} · ${t.num_stops} stops · ${t.departure_stop.name} → ${t.arrival_stop.name}`:s.distance.text}</small></div><em>${s.duration.text}</em></div>`}).join('')+'<div class="step"><i>'+ic('flag')+'</i><div>Arrive at '+l.end_address+'</div></div>';
+ $('nav').href='https://www.google.com/maps/dir/?api=1&travelmode=transit&origin='+encodeURIComponent(l.start_address)+'&destination='+encodeURIComponent(l.end_address)}
+/* ---- tickets ---- */
+async function tix(){const all=await api('tickets').catch(()=>[]);$('tabs').innerHTML=FARES.map((f,i)=>`<button class="${i===fare?'a':''}" onclick="fare=${i};tix()">${f.n}</button>`).join('');
+ const t=[...all].reverse().find(x=>x.fare===fare);$('tn').textContent='Mati City Transit';$('tf').textContent=FARES[fare].n;
+ const c=$('qr').getContext('2d');c.clearRect(0,0,164,164);
+ if(t){$('tid').textContent=t.id;$('tv').textContent='₱'+FARES[fare].p+' · '+new Date(t.at).toLocaleDateString();let h=0;for(const ch of t.id)h=(h*31+ch.charCodeAt(0))>>>0;
+  for(let y=0;y<20;y++)for(let x=0;x<20;x++){h=(h*1664525+1013904223)>>>0;const fin=(x<5&&y<5)||(x>14&&y<5)||(x<5&&y>14);if(fin?((x%14<1||x%14>3)||(y%14<1||y%14>3)||(x%14==2&&y%14==2)):h&(1<<20)){c.fillStyle='#000';c.fillRect(x*8.2,y*8.2,8.2,8.2)}}}
+ else{$('tid').textContent='No active ticket';$('tv').textContent='';c.fillStyle='#999';c.font='13px Inter';c.fillText('Buy a ticket to show',24,84)}
+ $('hist').innerHTML='<tr><th>ID</th><th>Fare</th><th>Date</th></tr>'+all.map(x=>`<tr><td>${x.id}</td><td>${FARES[x.fare].n}</td><td>${new Date(x.at).toLocaleDateString()}</td></tr>`).join('')}
+async function buy(){if(!confirm('Buy '+FARES[fare].n+' for ₱'+FARES[fare].p+'? (demo payment)'))return;try{await api('tickets',{method:'POST',body:{fare}});tix()}catch(e){alert(e.message)}}
+function acct(){$('acc').innerHTML=`<b>${esc(me.name)}</b><br><small>${esc(me.email)}<br>${esc(me.phone)}</small>`}
+const FN=['Single Ride','Day Pass','Weekly'],php=n=>'₱'+Number(n).toLocaleString(),fd=t=>new Date(t).toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'}),ft=t=>new Date(t).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const thead=h=>'<tr>'+h.map(x=>`<th>${x}</th>`).join('')+'</tr>',live=t=>t.valid_until>Date.now();
+const trow=t=>`<tr><td>${esc(t.id)}</td><td>${esc(t.name)}</td><td>${FN[t.fare]}</td><td>${php(t.price)}</td><td>${ft(t.at)}</td><td><span class="chip ${live(t)?'ok':'mu'}">${live(t)?'Valid':'Expired'}</span></td></tr>`;
+const TH=['Ticket','Passenger','Fare','Price','Bought','Status'];
+let ATAB='over',AU=[];
+const AT=[['over','chart','Overview'],['users','users','Users'],['tix','ticket','Tickets'],['veh','bus','Vehicles'],['staff','shield','Staff & invites']];
+async function adm(tab){if(tab)ATAB=tab;$('ame').textContent=me.name;$('atitle').textContent=AT.find(t=>t[0]===ATAB)[2];
+ $('atabs').innerHTML=AT.map(t=>`<button class="${t[0]===ATAB?'a':''}" onclick="adm('${t[0]}')">${ic(t[1])}<span>${t[2]}</span></button>`).join('');const P=$('apane');
+ try{
+ if(ATAB==='over'){const[o,t]=await Promise.all([api('admin/overview'),api('admin/tickets')]),k=o.kpi,mx=Math.max(1,...o.daily.map(d=>d.rev));
+  const bars=o.daily.map((d,i)=>{const h=Math.round(d.rev/mx*110),x=i*52;return `<rect x="${x+8}" y="${134-h}" width="36" height="${Math.max(h,3)}" rx="8"/><text x="${x+26}" y="154" text-anchor="middle">${d.d.slice(5)}</text><text x="${x+26}" y="${128-h}" text-anchor="middle" class="v">${d.rev?'₱'+d.rev:''}</text>`}).join('');
+  P.innerHTML=`<div class="kpis"><div class="kpi"><small>Total revenue</small><b>${php(k.revenue)}</b><em>${php(k.today)} today</em></div><div class="kpi"><small>Tickets sold</small><b>${k.tickets}</b><em>${k.active} active now</em></div><div class="kpi"><small>Clients</small><b>${k.clients}</b><em>+${k.newUsers} this week</em></div><div class="kpi"><small>Administrators</small><b>${k.admins}</b></div></div>
+  <div class="grid2"><div class="box"><h3>Revenue, last 7 days</h3><svg viewBox="0 0 372 164" class="chart">${bars}</svg></div><div class="box"><h3>Fare mix</h3>${o.fares.map(f=>`<div style="margin-bottom:14px"><div class="row" style="font-size:13px"><span>${FN[f.fare]}</span><b>${f.n} · ${php(f.rev)}</b></div><div class="bar"><i style="width:${k.tickets?Math.round(f.n/k.tickets*100):0}%"></i></div></div>`).join('')}</div></div>
+  <div class="box"><h3>Recent purchases</h3><table>${thead(TH)}${t.slice(0,6).map(trow).join('')||'<tr><td colspan="6">No purchases yet.</td></tr>'}</table></div>`}
+ else if(ATAB==='users'){AU=(await api('admin/users')).users;P.innerHTML='<div class="box"><input id="uq" placeholder="Search by name or email" oninput="usr()"><table id="ut"></table></div>';usr()}
+ else if(ATAB==='veh'){AV=await api('admin/vehicles');P.innerHTML=`<div class="box"><div class="row"><h3>Vehicle registrations</h3><span class="chip mu">${AV.filter(x=>x.status==='pending').length} awaiting review</span></div><table>${thead(['Plate','Type','Owner / driver','Route','Submitted','Status',''])}${AV.map(x=>`<tr><td>${esc(x.plate)}</td><td>${esc(x.data.vtype)}</td><td>${esc(x.owner)}</td><td>${esc(x.data.route)}</td><td>${fd(x.created)}</td><td><span class="chip ${VS[x.status][0]}">${VS[x.status][1]}</span></td><td><button class="mini" onclick="vrev(${x.id})">Review</button></td></tr>`).join('')||'<tr><td colspan="7">No registrations yet.</td></tr>'}</table></div>`}
+ else if(ATAB==='tix'){const t=await api('admin/tickets');P.innerHTML=`<div class="box"><h3>Verify a ticket</h3><input id="vc" placeholder="Ticket code e.g. MCT-AB12CD"><button class="btn" onclick="vfy()">VERIFY TICKET</button><div class="c" id="vr"></div></div><div class="box"><h3>All purchases</h3><table>${thead(TH)}${t.map(trow).join('')||'<tr><td colspan="6">No purchases yet.</td></tr>'}</table></div>`}
+ else{const[u,iv]=await Promise.all([api('admin/users'),api('admin/invites')]),st=i=>i.used?['mu','Used']:i.expires<Date.now()?['no','Expired']:['ok','Pending'];
+  P.innerHTML=`<div class="grid2"><div class="box"><h3>Invite a new administrator</h3><input id="ie" placeholder="Their email address"><button class="btn" onclick="inv()">CREATE INVITE CODE</button><div class="c" id="ir"></div></div><div class="box"><h3>Administrators</h3>${u.users.filter(x=>x.role==='admin').map(x=>`<div class="row" style="font-size:13px;padding:6px 0"><span>${esc(x.name)}<br><small>${esc(x.email)}</small></span><span class="chip ${x.disabled?'no':'ok'}">${x.disabled?'Suspended':'Active'}</span></div>`).join('')}</div></div>
+  <div class="box"><h3>Invitations</h3><table>${thead(['Email','Code','Expires','Status'])}${iv.map(i=>`<tr><td>${esc(i.email)}</td><td>${esc(i.code)}</td><td>${fd(i.expires)}</td><td><span class="chip ${st(i)[0]}">${st(i)[1]}</span></td></tr>`).join('')||'<tr><td colspan="4">No invitations yet.</td></tr>'}</table></div>`}
+ }catch(e){P.innerHTML='<div class="box">'+esc(e.message)+'</div>'}}
+function usr(){const q=($('uq')?.value||'').toLowerCase();$('ut').innerHTML=thead(['Name','Role','Email','Phone','Joined','Tickets','Status',''])+AU.filter(u=>(u.name+u.email).toLowerCase().includes(q)).map(u=>`<tr><td>${esc(u.name)}</td><td>${u.role}</td><td>${esc(u.email)}</td><td>${esc(u.phone)}</td><td>${u.created?fd(u.created):'-'}</td><td>${u.tickets??0}</td><td><span class="chip ${u.disabled?'no':'ok'}">${u.disabled?'Suspended':'Active'}</span></td><td>${u.id===me.id?'<span class="chip mu">You</span>':`<button class="mini" onclick="tgl(${u.id})">${u.disabled?'Reactivate':'Suspend'}</button><button class="mini d" onclick="delU(${u.id})">Delete</button>`}</td></tr>`).join('')}
+/* ===== vehicle registration (drivers) + review (admin) ===== */
+function enter(r,skip){ROLE=r;const d=r==='driver',t=(s,x)=>{const e=document.querySelector(s);if(e)e.textContent=x};
+ t('#login .hero h2',d?'Driver & Operator Portal':'Welcome Aboard!');t('#login .hero p',d?'Register and manage your public utility vehicle.':'Your journey around Mati City starts here.');t('#register .hero h2',d?'Driver / Operator Sign Up':'Create Your Account');if(!skip)go('login')}
+const VF=[['Operator & driver',[['owner','Registered owner / operator name','text',1],['dl','Driver’s license no. (LTO)','text',1],['dlx','License expiry date','date',1],['dlr','License restrictions / codes','text'],['drug','Drug test date','date'],['addr','Garage / base address (barangay)','text',1]]],
+['Vehicle',[['vtype','Vehicle type','select',1,['Tricycle','Traditional jeepney','Modern jeepney (PUV)','UV Express','Mini-bus','Bus']],['plate','Plate number','text',1],['mvfile','MV file no.','text',1],['make','Make / brand','text',1],['model','Model / series','text',1],['year','Year model','number',1],['body','Body type','text'],['color','Color','text',1],['engine','Engine no.','text',1],['chassis','Chassis no.','text',1],['fuel','Fuel type','select',1,['Diesel','Gasoline','Electric','LPG']],['seats','Passenger capacity','number',1],['bodyno','Body / unit number','text']]],
+['LTO registration',[['orno','Official Receipt (OR) no.','text',1],['crno','Certificate of Registration (CR) no.','text',1],['regx','Registration valid until','date',1]]],
+['Franchise / permit',[['ftype','Authority type','select',1,['CPC (Certificate of Public Convenience)','Provisional Authority (PA)','MTOP (tricycle permit)']],['fno','Franchise / permit no.','text',1],['fcase','Case no.','text'],['fx','Valid until','date',1],['route','Route / line','text',1],['assoc','Association / TODA / cooperative','text']]],
+['Insurance & inspection',[['ins','CTPL insurance provider','text',1],['polno','CTPL policy no.','text',1],['insx','CTPL valid until','date',1],['emno','Emission test certificate no.','text',1],['emx','Emission test valid until','date',1],['pmv','PMVIC / roadworthiness cert. no.','text'],['pmvx','PMVIC valid until','date']]]];
+const DOCS=[['d_or','Official Receipt (OR)'],['d_cr','Certificate of Registration (CR)'],['d_dl','Driver’s license'],['d_fr','Franchise / CPC / MTOP'],['d_ins','CTPL insurance'],['d_em','Emission / PMVIC certificate'],['d_ph','Vehicle photo']];
+const VS={pending:['mu','Under review'],approved:['ok','Approved'],rejected:['no','Needs changes']},EXP=[['dlx','License'],['regx','Registration'],['fx','Franchise'],['insx','CTPL'],['emx','Emission'],['pmvx','PMVIC']];
+const expc=d=>EXP.filter(([k])=>d[k]).map(([k,l])=>{const n=Math.ceil((new Date(d[k])-Date.now())/864e5);return n<0?`<span class="chip no">${l} expired</span>`:n<=30?`<span class="chip mu">${l} expires in ${n}d</span>`:''}).join(' ');
+async function dveh(){const P=$('dpane');let v=[];try{v=await api('vehicles')}catch(e){P.innerHTML='<div class="box">'+esc(e.message)+'</div>';return}VL=v;
+ P.innerHTML=`<div class="adm-top"><h1>My vehicles</h1><button class="btn" style="width:auto;margin:0;padding:0 20px" onclick="vform()">${ic('plus')} Register vehicle</button></div>`+(v.map(x=>`<div class="box"><div class="row"><b style="font-size:18px">${esc(x.plate)}</b><span class="chip ${VS[x.status][0]}">${VS[x.status][1]}</span></div><div style="color:var(--mut);font-size:13px;margin:6px 0">${esc(x.data.vtype)} · ${esc(x.data.make)} ${esc(x.data.model)} · ${esc(x.data.route)}</div>${x.ref?`<div style="font-size:13px;margin-bottom:6px">Registration no. <b>${esc(x.ref)}</b></div>`:''}${x.remarks?`<div style="color:#a33a3a;font-size:13px;margin-bottom:6px">Office remarks: ${esc(x.remarks)}</div>`:''}<div>${expc(x.data)}</div><button class="mini" style="margin-top:10px" onclick="vform(${x.id})">${x.status==='rejected'?'Fix &amp; resubmit':x.status==='approved'?'Renew / update documents':'Edit'}</button></div>`).join('')||'<div class="box">No vehicles registered yet. Press “Register vehicle” to begin.</div>')}
+const fld=([k,l,t,r,o],d)=>`<div><label>${l}${r?' *':''}</label>${t==='select'?`<select id="f_${k}"><option value="">Select</option>${o.map(x=>`<option${d[k]===x?' selected':''}>${x}</option>`).join('')}</select>`:`<input id="f_${k}" type="${t}" value="${esc(d[k]||'')}">`}</div>`;
+function vform(id){const v=id?VL.find(x=>x.id===id):null,d=v?.data||{};
+ $('dpane').innerHTML=`<div class="adm-top"><h1>${v?'Edit':'Register'} vehicle</h1><button class="lnk" onclick="dash('veh')">Cancel</button></div>`+VF.map(([t,f])=>`<div class="box"><h3>${t}</h3><div class="fg">${f.map(x=>fld(x,d)).join('')}</div></div>`).join('')+
+ `<div class="box"><h3>Documents <small style="font-weight:400;color:var(--mut)">(photo or PDF, PDFs up to 1 MB)</small></h3><div class="fg">${DOCS.map(([k,l])=>`<div><label>${l}${v?'':' *'}</label><input type="file" id="${k}" accept="image/*,.pdf">${v?.docs?.includes(k)?'<small style="color:var(--green)">On file. Choose a new file only to replace it.</small>':''}</div>`).join('')}</div></div>
+ <label style="font-weight:400"><input type="checkbox" id="vf_ok"> I declare that the details above are true and the documents are genuine.</label><div class="err" id="vf_err"></div><button class="btn" onclick="vsave(${id||0})">${v?'RESUBMIT FOR REVIEW':'SUBMIT REGISTRATION'}</button>`;scrollTo(0,0)}
+const readDoc=f=>new Promise((res,rej)=>{const r=new FileReader();r.onerror=()=>rej(new Error('Could not read '+f.name));r.onload=()=>{
+ if(!f.type.startsWith('image/')){if(f.type!=='application/pdf')return rej(new Error(f.name+': use a photo or PDF.'));if(f.size>1e6)return rej(new Error(f.name+': PDF must be under 1 MB.'));return res({name:f.name,data:r.result})}
+ const im=new Image();im.onload=()=>{const s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res({name:f.name,data:c.toDataURL('image/jpeg',.72)})};im.onerror=()=>rej(new Error(f.name+' is not a valid image.'));im.src=r.result};r.readAsDataURL(f)});
+async function vsave(id){const E=$('vf_err'),d={},miss=[];E.textContent='';
+ for(const[,f]of VF)for(const[k,l,,r]of f){const v=$('f_'+k).value.trim();d[k]=v;if(r&&!v)miss.push(l)}
+ if(miss.length)return E.textContent='Please fill in: '+miss.slice(0,4).join(', ')+(miss.length>4?'…':'');
+ if(!$('vf_ok').checked)return E.textContent='Please tick the declaration.';
+ const docs={};for(const[k]of DOCS){const f=$(k).files[0];if(f)try{docs[k]=await readDoc(f)}catch(e){return E.textContent=e.message}}
+ if(!id&&DOCS.some(([k])=>!docs[k]))return E.textContent='Please attach all 7 documents.';
+ try{await api(id?'vehicles/'+id:'vehicles',{method:id?'PUT':'POST',body:{data:d,docs}});DTAB='veh';dash()}catch(e){E.textContent=e.message}}
+async function viewDoc(id,k){try{const r=await api('vehicles/'+id+'/doc/'+k),b=await(await fetch(r.data)).blob();window.open(URL.createObjectURL(b))}catch(e){alert(e.message)}}
+function vrev(id){const x=AV.find(v=>v.id===id),d=x.data;
+ $('apane').innerHTML=`<div class="adm-top"><h1>${esc(x.plate)}</h1><button class="lnk" onclick="adm('veh')">‹ Back to list</button></div><div class="box"><div class="row"><h3>${esc(x.owner)} · ${esc(x.phone)} · ${esc(x.email)}</h3><span class="chip ${VS[x.status][0]}">${VS[x.status][1]}</span></div><div>${expc(d)}</div>${x.ref?`<div style="font-size:13px;margin-top:8px">Registration no. <b>${esc(x.ref)}</b></div>`:''}${x.remarks?`<div style="font-size:13px;margin-top:6px;color:#a33a3a">Last remarks: ${esc(x.remarks)}</div>`:''}</div>`+
+ VF.map(([t,f])=>`<div class="box"><h3>${t}</h3><div class="fg">${f.map(a=>`<div><small style="color:var(--mut)">${a[1]}</small><br><b>${esc(d[a[0]])||'-'}</b></div>`).join('')}</div></div>`).join('')+
+ `<div class="box"><h3>Documents</h3>${DOCS.map(([k,l])=>x.docs.includes(k)?`<button class="mini" onclick="viewDoc(${x.id},'${k}')">${l}</button>`:`<span class="chip no">${l} missing</span>`).join(' ')}</div>
+ <div class="box"><h3>Decision</h3><textarea id="vrm" placeholder="Remarks (required when rejecting)" style="width:100%;height:70px;border-radius:11px;border:1.5px solid #dfe5e5;padding:10px;font:inherit"></textarea><div style="margin-top:12px"><button class="mini" onclick="vdec(${x.id},'approved')">Approve</button><button class="mini d" onclick="vdec(${x.id},'rejected')">Reject</button></div></div>`;scrollTo(0,0)}
+async function vdec(id,st){try{await api('admin/vehicles/'+id+'/review',{method:'POST',body:{status:st,remarks:$('vrm').value}});adm('veh')}catch(e){alert(e.message)}}
+/* ===== driver dashboard (bookings) + client ride booking ===== */
+const NEXT={accepted:['arrived','I’ve arrived at pickup'],arrived:['ongoing','Start trip'],ongoing:['completed','Complete trip']},SL={requested:'Finding a driver',accepted:'Driver heading to pickup',arrived:'Driver has arrived',ongoing:'On the way',completed:'Trip completed',cancelled:'Cancelled'};
+async function dash(t){if(t)DTAB=t;$('dtabs').innerHTML=[['home','route','Dashboard'],['trips','ticket','Trips'],['veh','bus','Vehicles']].map(x=>`<button class="${x[0]===DTAB?'a':''}" onclick="dash('${x[0]}')">${ic(x[1])}<span>${x[2]}</span></button>`).join('');
+ clearInterval(DT);DJ=undefined;if(DTAB==='home'){await dhome();DT=setInterval(()=>{if(document.querySelector('#driver.on')&&DTAB==='home'&&!document.hidden)dhome(true)},5000)}else if(DTAB==='trips')dtrips();else dveh()}
+const reqc=b=>`<div class="box"><div class="row"><b style="font-size:20px">${php(b.fare)}</b><span class="chip mu">${b.km} km · ${b.pax} pax</span></div><div style="margin:10px 0;font-size:14px;line-height:1.7">${ic('pin')} <b>Pickup</b> ${esc(b.pickup)}<br>${ic('flag')} <b>Drop-off</b> ${esc(b.dropoff)}</div>${b.note?`<div style="font-size:12px;color:var(--mut)">Note: ${esc(b.note)}</div>`:''}<div style="margin-top:10px"><button class="mini" onclick="dact('accept',${b.id})">Accept</button><button class="mini d" onclick="dact('decline',${b.id})">Decline</button></div></div>`;
+const tripc=b=>`<div class="box" style="box-shadow:0 0 0 2px #3f8f9f"><div class="row"><h3 style="margin:0">Current trip</h3><span class="chip ok">${SL[b.status]}</span></div><div style="margin:12px 0;font-size:14px;line-height:1.7">${ic('user')} <b>${esc(b.client)}</b> · ${esc(b.cphone)}<br>${ic('pin')} ${esc(b.pickup)}<br>${ic('flag')} ${esc(b.dropoff)}</div><div class="row"><b style="font-size:22px">${php(b.fare)}</b><small style="color:var(--mut)">Collect cash from passenger</small></div><a class="pri" style="margin:12px 0 8px;width:100%" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(b.status==='ongoing'?b.dropoff:b.pickup)}">${ic('nav')} Navigate</a><button class="btn" onclick="dact('status',${b.id},'${NEXT[b.status][0]}')">${NEXT[b.status][1].toUpperCase()}</button>${b.status!=='ongoing'?`<button class="lnk" style="margin-top:12px" onclick="if(confirm('Release this trip back to other drivers?'))dact('release',${b.id})">Release trip</button>`:''}</div>`;
+async function dhome(silent){const P=$('dpane');let s;try{s=await api('driver/state')}catch(e){P.innerHTML='<div class="box">'+esc(e.message)+'</div>';return}
+ const j=JSON.stringify(s);if(silent&&j===DJ)return;DJ=j;DS=s;const a=s.active;
+ P.innerHTML=`<div class="box"><div class="row"><div><b style="font-size:18px">${s.online?'You’re online':'You’re offline'}</b><br><small style="color:var(--mut)">${s.online?'Booking requests appear below.':'Go online to receive bookings.'}</small></div><label class="sw"><input type="checkbox" ${s.online?'checked':''} ${a||!s.vehicles.length?'disabled':''} onchange="dgo(this.checked)"><i></i></label></div><div style="margin-top:12px">${s.vehicles.length?`<select id="dv" ${s.online?'disabled':''}>${s.vehicles.map(v=>`<option value="${v.id}" ${v.id===s.vehicleId?'selected':''}>${esc(v.plate)} · ${esc(v.vtype)}</option>`).join('')}</select>`:'<small>You need an approved vehicle first. Open the Vehicles tab to register one.</small>'}</div></div>
+ <div class="kpis"><div class="kpi"><small>Today’s earnings</small><b>${php(s.today.sum)}</b><em>${s.today.n} trips</em></div><div class="kpi"><small>Last 7 days</small><b>${php(s.week.sum)}</b><em>${s.week.n} trips</em></div><div class="kpi"><small>Rating</small><b>${s.rating?s.rating.toFixed(1):'-'}</b><em>${s.ratings} ratings</em></div><div class="kpi"><small>All-time trips</small><b>${s.total.n}</b><em>${php(s.total.sum)}</em></div></div>`
+ +(a?tripc(a):s.online?(s.requests.map(reqc).join('')||'<div class="box" style="text-align:center"><span class="pulse"></span> Waiting for booking requests…</div>'):'')}
+async function dgo(on){try{await api('driver/online',{method:'POST',body:{online:on,vehicleId:+($('dv')?.value||0)}})}catch(e){alert(e.message)}DJ=undefined;dhome()}
+async function dact(a,id,st){try{await api('driver/bookings/'+id+'/'+a,{method:'POST',body:st?{status:st}:{}})}catch(e){alert(e.message)}DJ=undefined;dhome()}
+async function dtrips(){const P=$('dpane');try{const t=await api('driver/trips');P.innerHTML=`<div class="box"><h3>Trip history</h3><table>${thead(['Date','Passenger','From','To','Fare','Status','Rating'])}${t.map(b=>`<tr><td>${ft(b.updated)}</td><td>${esc(b.client)}</td><td>${esc(b.pickup)}</td><td>${esc(b.dropoff)}</td><td>${php(b.fare)}</td><td><span class="chip ${b.status==='completed'?'ok':'mu'}">${b.status}</span></td><td>${b.rating>0?b.rating+' / 5':'-'}</td></tr>`).join('')||'<tr><td colspan="7">No trips yet.</td></tr>'}</table></div>`}catch(e){P.innerHTML='<div class="box">'+esc(e.message)+'</div>'}}
+/* client side */
+function attachBk(){if(G&&G!==1)['bk_from','bk_to'].forEach(i=>{if($(i))new G.places.Autocomplete($(i),{componentRestrictions:{country:'ph'}})})}
+async function rideInit(){clearInterval(RT);RJ=undefined;if(CFG.KEY)loadMaps();await ride();RT=setInterval(()=>{if(document.querySelector('#ride.on')&&!document.hidden)ride(true)},5000)}
+async function ride(silent){const P=$('rpane');let b;try{b=await api('bookings/active')}catch(e){P.innerHTML='<div class="box">'+esc(e.message)+'</div>';return}
+ const j=JSON.stringify(b);if(silent&&j===RJ)return;RJ=j;if(!b)return rideForm();
+ const ix=['requested','accepted','arrived','ongoing','completed'].indexOf(b.status);
+ P.innerHTML=`<div class="box"><div class="row"><h3 style="margin:0">${SL[b.status]}</h3><b>${php(b.fare)}</b></div><div class="bar" style="margin:12px 0"><i style="width:${(ix+1)*20}%"></i></div><div style="font-size:14px;line-height:1.7">${ic('pin')} ${esc(b.pickup)}<br>${ic('flag')} ${esc(b.dropoff)}<br><small style="color:var(--mut)">${esc(b.vtype)} · ${b.km} km · ${b.pax} pax · pay the driver in cash</small></div></div>`
+ +(b.driver?`<div class="box"><h3>Your driver</h3><b>${esc(b.driver.name)}</b><br><small>${esc(b.driver.vehicle)} · plate ${esc(b.driver.plate)}</small><br><small>${esc(b.driver.phone)}</small></div>`:b.status==='requested'?'<div class="box" style="text-align:center"><span class="pulse"></span> Looking for a nearby driver…</div>':'')
+ +(b.status==='completed'?`<div class="box"><h3>Rate your trip</h3><div class="stars">${[1,2,3,4,5].map(n=>`<button class="mini" onclick="rate(${b.id},${n})">${ic('star')} ${n}</button>`).join('')}<button class="lnk" onclick="rate(${b.id},0)">Skip</button></div></div>`:b.status!=='ongoing'?`<button class="lnk" onclick="if(confirm('Cancel this ride?'))bcancel(${b.id})">Cancel ride</button>`:'')}
+async function bcancel(id){try{await api('bookings/'+id+'/cancel',{method:'POST',body:{}})}catch(e){alert(e.message)}RJ=undefined;ride()}
+async function rate(id,n){await api('bookings/'+id+'/rate',{method:'POST',body:{rating:n}}).catch(e=>alert(e.message));RJ=undefined;ride()}
+async function rideForm(){const P=$('rpane'),hist=await api('bookings').catch(()=>[]);
+ P.innerHTML=`<div class="box"><label>Pickup</label><div class="row" style="gap:8px"><input id="bk_from" placeholder="Pickup address"><button class="mini" style="margin:0" onclick="myLoc()" title="Use my location">${ic('locate')}</button></div><label>Drop-off</label><input id="bk_to" placeholder="Where to?"><div class="fg"><div><label>Ride type</label><select id="bk_t">${Object.keys(CFG.rates||{}).map(k=>`<option>${k}</option>`).join('')}</select></div><div><label>Passengers</label><input id="bk_p" type="number" min="1" max="12" value="1"></div></div><label>Note for the driver (optional)</label><input id="bk_n" placeholder="Landmark, gate color, etc."><div id="bk_q"></div><div class="err" id="bk_err"></div><button class="btn" onclick="rideQuote()">SEE FARE</button></div>`
+ +(hist.length?`<div class="box"><h3>Recent rides</h3><table>${thead(['Date','Route','Fare','Status'])}${hist.map(b=>`<tr><td>${ft(b.updated)}</td><td>${esc(b.pickup)} → ${esc(b.dropoff)}</td><td>${php(b.fare)}</td><td><span class="chip ${b.status==='completed'?'ok':'mu'}">${b.status}</span></td></tr>`).join('')}</table></div>`:'');attachBk()}
+function myLoc(){navigator.geolocation?.getCurrentPosition(p=>$('bk_from').value=p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5),()=>alert('Location permission denied.'))}
+async function rideQuote(){const E=$('bk_err');E.textContent='';const f=$('bk_from').value.trim(),t=$('bk_to').value.trim(),vt=$('bk_t').value;if(!f||!t)return E.textContent='Enter a pickup and drop-off.';
+ let m=2000;const live=G&&G!==1;if(live){try{m=await new Promise((ok,no)=>new G.DirectionsService().route({origin:f,destination:t,travelMode:'DRIVING'},(x,s)=>s==='OK'?ok(x.routes[0].legs[0].distance.value):no(new Error('Route not found ('+s+'). Check the addresses.'))))}catch(e){return E.textContent=e.message}}
+ BK={f,t,vt,m,p:+$('bk_p').value||1,n:$('bk_n').value};const[b,p]=CFG.rates[vt],km=m/1000;
+ $('bk_q').innerHTML=`<div class="box" style="background:#f0f5f5;margin-top:14px"><div class="row"><span>${km.toFixed(1)} km${live?'':' (estimate, add a Google Maps key for exact distance)'}</span><b style="font-size:22px">${php(Math.round(b+Math.max(0,km-1)*p))}</b></div><button class="btn" onclick="rideGo()">REQUEST RIDE</button></div>`}
+async function rideGo(){try{await api('bookings',{method:'POST',body:{pickup:BK.f,dropoff:BK.t,vtype:BK.vt,pax:BK.p,dist_m:BK.m,note:BK.n}});RJ=undefined;ride()}catch(e){$('bk_err').textContent=e.message}}
+async function tgl(id){await api('admin/users/'+id+'/toggle',{method:'POST'}).catch(e=>alert(e.message));adm()}
+async function delU(id){if(confirm('Delete this user and their tickets?')){await api('admin/users/'+id,{method:'DELETE'}).catch(e=>alert(e.message));adm()}}
+async function vfy(){try{const t=await api('admin/verify/'+encodeURIComponent($('vc').value.trim()));$('vr').innerHTML=(t.valid?ic('ok')+' VALID':ic('no')+' EXPIRED')+' · '+esc(t.fare)+' · '+esc(t.name)}catch(e){$('vr').innerHTML=ic('no')+' '+esc(e.message)}}
+async function skeyGo(){SK=$('sk').value.trim();try{await api('staff/check',{method:'POST',body:{}});try{sessionStorage.setItem('sk',SK)}catch(e){}$('sk_err').textContent='';go('alogin')}catch(e){SK='';$('sk_err').textContent=e.message}}
+async function inv(){try{const r=await api('admin/invites',{method:'POST',body:{email:$('ie').value}});$('ir').innerHTML='Code: <b>'+esc(r.code)+'</b><br><small>For '+esc(r.email)+' · single use · expires in 3 days</small>'}catch(e){$('ir').textContent=e.message}}
+(async()=>{try{const c=await api('config');CFG.KEY=c.key;CFG.rates=c.rates;CFG.staffKey=c.staffKey;pos=CFG.CENTER=c.center}catch(e){}
+ if(tok)try{me=(await api('me')).user;go(me.role==='admin'?'admin':me.role==='driver'?'driver':'home')}catch(e){tok=null;db.set('tok',null)}
+ if((!me||me.role!=='admin')&&(location.pathname==='/staff'||location.hash==='#staff'))go(CFG.staffKey&&!SK?'skey':'alogin')})();
+</script></body></html>
