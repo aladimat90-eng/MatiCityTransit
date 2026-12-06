@@ -3,7 +3,9 @@
  "version": "1.0.0",
  "private": true,
  "scripts": {
-  "start": "node --disable-warning=ExperimentalWarning --env-file=.env server.js"
+  "start": "node --disable-warning=ExperimentalWarning --env-file=.env server.js",
+  "migrate": "node --env-file=.env migrate.js",
+  "test": "node --env-file=.env test-api.js"
  },
  "dependencies": {
   "express": "^4.19.2",
