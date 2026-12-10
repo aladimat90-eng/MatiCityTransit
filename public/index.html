@@ -688,13 +688,41 @@ option{color:var(--ink);background:#fff}
 
 <section class="s" id="tickets"><header class="ph"><div><h1>My bookings</h1><small>Your reserved seats and trip history</small></div></header><div id="bklist" class="pg"></div></section>
 
-<section class="s" id="account"><header class="ph"><div><h1>Account</h1><small>Your profile, complaints and activity</small></div></header><div class="ac-grid"><aside class="ac-side"><div id="acc"></div><div class="stats" id="acstats"></div><button class="lo-btn" onclick="logout()"><svg class="ic"><use href="#i-out"/></svg> Log out</button></aside><div id="acct2" class="ac-main"></div></div></section>
+<section class="s" id="account"><header class="ph"><div><h1>Account</h1><small>Your profile, complaints and activity</small></div></header><div class="ac-grid"><aside class="ac-side"><div id="acc"></div><div class="stats" id="acstats"></div></aside><div id="acct2" class="ac-main"></div></div></section>
 
-<section class="s" id="driver"><aside class="adm-side"><div class="adm-brand"><div class="logo"><svg class="lg"><use href="#lg"/></svg></div><div><b>Mati City Transit</b><small>Driver &amp; Operator Portal</small></div></div><div class="adm-label">MENU</div><div class="adm-tabs" id="dtabs"></div><div class="adm-foot"><div class="nv-user"><span class="nv-av" id="dav">U</span><span class="nv-un"><b id="dnm">Account</b><small id="dml"></small></span></div><button class="lnk adm-out" onclick="logout()"><svg class="ic"><use href="#i-out"/></svg> <span>Log out</span></button></div></aside><main class="adm-main"><div id="dpane"></div></main></section>
-<section class="s" id="admin"><aside class="adm-side"><div class="adm-brand"><div class="logo"><svg class="lg"><use href="#lg"/></svg></div><div><b>Mati City Transit</b><small>Admin Dashboard</small></div></div><div class="adm-label">MENU</div><div class="adm-tabs" id="atabs"></div><div class="adm-foot"><div class="nv-user"><span class="nv-av" id="aav">U</span><span class="nv-un"><b id="anm">Account</b><small id="aml"></small></span></div><button class="lnk adm-out" onclick="logout()"><svg class="ic"><use href="#i-out"/></svg> <span>Log out</span></button></div></aside>
+<section class="s" id="driver"><aside class="role-sidebar"><div class="nv-brand"><div class="logo"><svg class="lg"><use href="#lg"/></svg></div><div class="nv-bt"><b>Mati City Transit</b><small>Driver &amp; Operator</small></div></div><div class="nv-items adm-tabs" id="dtabs"></div><div class="nv-foot"><div class="nv-user"><span class="nv-av" id="dav">U</span><span class="nv-un"><b id="dnm">Account</b><small id="dml"></small></span></div></div></aside><main class="adm-main"><div id="dpane"></div></main></section>
+<section class="s" id="admin"><aside class="role-sidebar"><div class="nv-brand"><div class="logo"><svg class="lg"><use href="#lg"/></svg></div><div class="nv-bt"><b>Mati City Transit</b><small>Admin Dashboard</small></div></div><div class="nv-items adm-tabs" id="atabs"></div><div class="nv-foot"><div class="nv-user"><span class="nv-av" id="aav">U</span><span class="nv-un"><b id="anm">Account</b><small id="aml"></small></span></div></div></aside>
 <main class="adm-main"><div class="adm-top"><div><h1 id="atitle">Overview</h1><small id="asub"></small></div><span id="ame" class="who"></span></div><div id="apane"></div></main></section>
 
-<nav id="nav0"><div class="nv-brand"><div class="logo"><svg class="lg"><use href="#lg"/></svg></div><div class="nv-bt"><b>Mati City Transit</b><small>Commuter</small></div></div><div class="nv-items"><button data-g="home"><i><svg class="ic"><use href="#i-pin"/></svg></i>Nearby</button><button data-g="plan"><i><svg class="ic"><use href="#i-route"/></svg></i>Plan</button><button data-g="ride"><i><svg class="ic"><use href="#i-bus"/></svg></i>Ride</button><button data-g="tickets"><i><svg class="ic"><use href="#i-ticket"/></svg></i>Bookings</button><button data-g="account"><i><svg class="ic"><use href="#i-user"/></svg></i>Account</button></div><div class="nv-foot"><div class="nv-user"><span class="nv-av" id="nvav">U</span><span class="nv-un"><b id="nvname">Guest</b><small id="nvmail"></small></span></div><button class="nv-out" onclick="logout()" title="Log out" aria-label="Log out"><svg class="ic"><use href="#i-out"/></svg><span>Log out</span></button></div></nav>
+<nav id="nav0"><div class="nv-brand"><div class="logo"><svg class="lg"><use href="#lg"/></svg></div><div class="nv-bt"><b>Mati City Transit</b><small>Commuter</small></div></div><div class="nv-items"><button data-g="home"><i><svg class="ic"><use href="#i-pin"/></svg></i>Nearby</button><button data-g="plan"><i><svg class="ic"><use href="#i-route"/></svg></i>Plan</button><button data-g="ride"><i><svg class="ic"><use href="#i-bus"/></svg></i>Ride</button><button data-g="tickets"><i><svg class="ic"><use href="#i-ticket"/></svg></i>Bookings</button><button data-g="account"><i><svg class="ic"><use href="#i-user"/></svg></i>Account</button></div><div class="nv-foot"><div class="nv-user"><span class="nv-av" id="nvav">U</span><span class="nv-un"><b id="nvname">Guest</b><small id="nvmail"></small></span></div></div></nav>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="./app.js"></script>
+<style>
+/* Shared commuter-style left navigation for Driver and Admin */
+.role-sidebar{position:fixed!important;z-index:20;left:0;top:0;bottom:0;width:250px;max-width:none;height:100vh!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:20px!important;padding:24px 16px!important;overflow-y:auto!important;background:#fff!important;color:var(--ink)!important;border-radius:0!important;box-shadow:1px 0 0 var(--line)!important}
+.role-sidebar::before{display:none!important}
+.role-sidebar .nv-brand{display:flex;align-items:center;gap:10px;padding:0 8px;color:var(--ink);order:0}
+.role-sidebar .nv-bt b{display:block;font:700 14px Montserrat,sans-serif}
+.role-sidebar .nv-bt small{display:block;color:var(--mut);font-size:11px}
+.role-sidebar .logo{width:34px;height:34px;box-shadow:none!important}
+.role-sidebar .nv-items{display:flex!important;flex-direction:column!important;gap:6px!important;width:100%;padding:0!important;overflow:visible!important;order:0}
+.role-sidebar .nv-items button{width:100%;min-height:46px;flex:none;display:flex;align-items:center;gap:12px;padding:10px 13px;border:0;border-radius:12px;background:transparent;color:var(--mut);text-align:left;font:600 13px Inter,sans-serif;cursor:pointer}
+.role-sidebar .nv-items button i{display:grid;place-items:center;width:28px;height:28px;margin:0;font-style:normal}
+.role-sidebar .nv-items button.a{background:#dcefef;color:#27566f}
+.role-sidebar .nv-foot{display:block!important;margin-top:auto!important;padding:14px 4px 0;border-top:1px solid var(--line);order:0}
+.role-sidebar .nv-user{display:flex!important;align-items:center;gap:10px;min-width:0}
+.role-sidebar .nv-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#dcefef;color:#27566f;font-weight:700;flex:none}
+.role-sidebar .nv-un{min-width:0}.role-sidebar .nv-un b,.role-sidebar .nv-un small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.role-sidebar .nv-un b{font-size:12px}.role-sidebar .nv-un small{font-size:11px;color:var(--mut)}
+#driver.on,#admin.on{display:block!important;padding:0 0 0 250px!important;min-height:100vh}
+#driver .adm-main,#admin .adm-main{max-width:none!important;margin:0!important;padding:28px 36px!important}
+@media(max-width:899px){
+ .role-sidebar{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;width:100%!important;height:76px!important;min-height:0!important;padding:7px 10px!important;gap:0!important;flex-direction:row!important;align-items:center!important;overflow:visible!important;border-radius:18px 18px 0 0!important;box-shadow:0 -6px 24px #14233214!important}
+ .role-sidebar .nv-brand,.role-sidebar .nv-foot{display:none!important}
+ .role-sidebar .nv-items{flex-direction:row!important;justify-content:space-around!important;gap:2px!important}
+ .role-sidebar .nv-items button{flex:1!important;min-width:0!important;min-height:58px!important;flex-direction:column!important;justify-content:center!important;gap:2px!important;padding:5px 2px!important;font-size:10px!important;text-align:center!important}
+ .role-sidebar .nv-items button i{width:auto;height:24px}
+ #driver.on,#admin.on{padding:0 0 84px!important}
+ #driver .adm-main,#admin .adm-main{padding:20px 16px 30px!important}
+}
+</style>
