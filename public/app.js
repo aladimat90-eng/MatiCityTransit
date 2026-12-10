@@ -665,7 +665,7 @@ function acdTog(k, force) {
 async function acct() {
   const [cl, bk] = await Promise.all([api('complaints').catch(() => []), api('bookings').catch(() => [])]);
   $('acc').className = 'profile';
-  $('acc').innerHTML = `<div class="av">${esc((me.name || 'U').trim().charAt(0))}</div><div><b>${esc(me.name)}</b><small>${esc(me.email)}</small></div><span class="rolechip">${esc(me.role || 'commuter')}</span>`;
+  $('acc').innerHTML = `<div class="av">${esc((me.name || 'U').trim().charAt(0))}</div><div><b>${esc(me.name)}</b><small>${esc(me.email)}</small></div><span class="rolechip">${esc(me.role || 'commuter')}</span><button class="pri" style="margin:16px 0 0;max-width:220px" onclick="logout()">Log out</button>`;
   const spent = bk.filter(b => b.booking_status !== 'cancelled').reduce((s, b) => s + (+b.total_fare || 0), 0);
   $('acstats').innerHTML = `<div class="stat"><b>${bk.length}</b><small>Bookings</small></div><div class="stat"><b>${php(spent)}</b><small>Total fares</small></div><div class="stat"><b>${cl.length}</b><small>Complaints</small></div>`;
   const seen = new Set(), drvOpts = [];
@@ -723,8 +723,23 @@ const VTYPES = ['BAO2', 'Tricycle', 'Van', 'Motor Cycle', 'Traditional jeepney',
 function dash(t) {
   if (t) DTAB = t;
   if (me && $('dnm')) { $('dnm').textContent = me.name || 'Account'; $('dml').textContent = me.email || ''; $('dav').textContent = String(me.name || 'U').trim().charAt(0); }
-  $('dtabs').innerHTML = [['home', 'route', 'Trips'], ['veh', 'bus', 'Vehicles'], ['hist', 'ticket', 'History']].map(x => `<button class="${x[0] === DTAB ? 'a' : ''}" onclick="dash('${x[0]}')"><i>${ic(x[1])}</i><span>${x[2]}</span></button>`).join('');
-  if (DTAB === 'home') dhome(); else if (DTAB === 'veh') dveh(); else dhist();
+  $('dtabs').innerHTML = [['home', 'route', 'Trips'], ['veh', 'bus', 'Vehicles'], ['hist', 'ticket', 'History'], ['profile', 'user', 'Profile']].map(x => `<button class="${x[0] === DTAB ? 'a' : ''}" onclick="dash('${x[0]}')"><i>${ic(x[1])}</i><span>${x[2]}</span></button>`).join('');
+  if (DTAB === 'home') dhome(); else if (DTAB === 'veh') dveh(); else if (DTAB === 'hist') dhist(); else dprofile();
+}
+async function dprofile() {
+  const P = $('dpane');
+  let p = me || {};
+  try {
+    const state = await api('driver/state');
+    DS = state;
+    p = state.profile || p;
+  } catch (e) { P.innerHTML = box(esc(e.message)); return; }
+  const row = (icon, label, value) => `<div class="rd-row"><span class="rd-ic">${ic(icon)}</span><span><small>${label}</small><b>${esc(value || '—')}</b></span></div>`;
+  P.innerHTML = `<div class="adm-top"><div><h1>My Profile</h1><small>View your driver account information</small></div></div>
+    <div class="box"><div class="profile"><div class="av">${esc(String(p.name || 'D').trim().charAt(0))}</div><div><b>${esc(p.name || 'Driver')}</b><small>${esc(p.email || '')}</small></div><span class="rolechip">Driver</span></div>
+      ${row('user','Full name',p.name)}${row('mail','Email address',p.email)}${row('phone','Contact number',p.phone)}${row('map-pin','Address',p.address)}${row('id','Driver licence number',p.licence)}${row('calendar','Licence expiry',p.licence_expiry)}${row('bus','Operator',p.operator_name)}${row('shield','Account status',p.status)}${row('clock','Date registered',p.created)}
+      <button class="pri" style="margin:20px 0 0;max-width:240px" onclick="logout()">Log out</button>
+    </div>`;
 }
 function tripButtons(t) {
   const b = [];
@@ -795,8 +810,8 @@ async function vsave(id) {
 async function viewDoc(id, k) { try { const r = await api('vehicles/' + id + '/doc/' + k), b = await (await fetch(r.data)).blob(); window.open(URL.createObjectURL(b)); } catch (e) { toast(e.message, true); } }
 
 /* ============================ admin portal ============================ */
-const ASUB = { over: 'How the system is doing at a glance', users: 'Everyone who has an account', veh: 'Review vehicle registrations and documents', routes: 'Routes, service areas and fares', ops: 'Associations and operators', trips: 'Every scheduled and past trip', comp: 'Complaints from commuters', notif: 'Send a message to your users', staff: 'Administrators and invitations' };
-const AT = [['over', 'chart', 'Overview'], ['users', 'users', 'Users'], ['veh', 'bus', 'Vehicles'], ['routes', 'route', 'Routes & fares'], ['ops', 'shield', 'Associations'], ['trips', 'clock', 'Trips'], ['comp', 'flag', 'Complaints'], ['notif', 'bell', 'Notifications'], ['staff', 'users', 'Staff']];
+const ASUB = { over: 'How the system is doing at a glance', users: 'Everyone who has an account', veh: 'Review vehicle registrations and documents', routes: 'Routes, service areas and fares', ops: 'Associations and operators', trips: 'Every scheduled and past trip', comp: 'Complaints from commuters', notif: 'Send a message to your users', staff: 'Administrators and invitations', profile: 'View your administrator account information' };
+const AT = [['over', 'chart', 'Overview'], ['users', 'users', 'Users'], ['veh', 'bus', 'Vehicles'], ['routes', 'route', 'Routes & fares'], ['ops', 'shield', 'Associations'], ['trips', 'clock', 'Trips'], ['comp', 'flag', 'Complaints'], ['notif', 'bell', 'Notifications'], ['staff', 'users', 'Staff'], ['profile', 'user', 'Profile']];
 async function adm(tab) {
   if (tab) ATAB = tab;
   $('ame').textContent = me.name;
@@ -815,7 +830,15 @@ async function adm(tab) {
     if (ATAB === 'comp') return acomps(P);
     if (ATAB === 'notif') return anotif(P);
     if (ATAB === 'staff') return astaff(P);
+    if (ATAB === 'profile') return aprofile(P);
   } catch (e) { P.innerHTML = box(esc(e.message)); }
+}
+function aprofile(P) {
+  const row = (icon, label, value) => `<div class="rd-row"><span class="rd-ic">${ic(icon)}</span><span><small>${label}</small><b>${esc(value || '—')}</b></span></div>`;
+  P.innerHTML = `<div class="box"><div class="profile"><div class="av">${esc(String(me.name || 'A').trim().charAt(0))}</div><div><b>${esc(me.name || 'Administrator')}</b><small>${esc(me.email || '')}</small></div><span class="rolechip">Administrator</span></div>
+    ${row('user','Full name',me.name)}${row('id','Admin name',me.admin_name)}${row('mail','Email address',me.email)}${row('shield','Account status',me.status)}${row('clock','Date registered',me.created)}
+    <button class="pri" style="margin:20px 0 0;max-width:240px" onclick="logout()">Log out</button>
+  </div>`;
 }
 async function aover(P) {
   const [o] = await Promise.all([api('admin/overview')]);
